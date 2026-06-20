@@ -13,7 +13,18 @@ export function createApp() {
 
   // CSP disabled so the CDN-hosted Swagger UI page can load.
   app.use(helmet({ contentSecurityPolicy: false }));
-  app.use(cors({ origin: CORS_ORIGIN }));
+  app.use(
+    cors({
+      origin: CORS_ORIGIN,
+      // Expose rate-limit headers so cross-origin API consumers can read them.
+      exposedHeaders: [
+        "X-RateLimit-Limit",
+        "X-RateLimit-Remaining",
+        "X-RateLimit-Reset",
+        "Retry-After",
+      ],
+    }),
+  );
   app.use(express.json());
   app.use(locale);
 

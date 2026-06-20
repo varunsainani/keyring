@@ -51,13 +51,22 @@ export const login = asyncHandler(async (req, res) => {
 });
 
 export const refresh = asyncHandler(async (req, res) => {
-  const token = req.body.refreshToken;
-  if (!token) throw new HttpError(400, "errors.auth.refreshRequired");
+  const token = req.body?.refreshToken;
+  if (typeof token !== "string" || !token) throw new HttpError(400, "errors.auth.refreshRequired");
   const stored = await prisma.refreshToken.findUnique({
     where: { tokenHash: sha256(token) },
     include: { user: true },
   });
-  if (!stored || stored.revoked || stored.expiresAt < new Date()) {
+  if (!stored || stored.expiresAt < new Date()) {
+    throw new HttpError(401, "errors.auth.invalidRefresh");
+  }
+  // Reuse of an already-revoked token signals possible theft: revoke the user's
+  // whole refresh-token family as a breach response, then reject.
+  if (stored.revoked) {
+    await prisma.refreshToken.updateMany({
+      where: { userId: stored.userId, revoked: false },
+      data: { revoked: true },
+    });
     throw new HttpError(401, "errors.auth.invalidRefresh");
   }
   await prisma.refreshToken.update({ where: { id: stored.id }, data: { revoked: true } });
@@ -66,8 +75,8 @@ export const refresh = asyncHandler(async (req, res) => {
 });
 
 export const logout = asyncHandler(async (req, res) => {
-  const token = req.body.refreshToken;
-  if (token) {
+  const token = req.body?.refreshToken;
+  if (typeof token === "string" && token) {
     await prisma.refreshToken.updateMany({ where: { tokenHash: sha256(token) }, data: { revoked: true } });
   }
   res.json({ ok: true });

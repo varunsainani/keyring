@@ -60,9 +60,41 @@ function getLocaleCookie(): string | null {
 // Core JSON request (dashboard / session-authenticated)
 // ---------------------------------------------------------------------------
 
+// Auth endpoints that must never trigger a refresh-and-retry (they ARE the
+// session flow). Everything else (e.g. /auth/me, /tokens) retries once on 401.
+const NO_REFRESH = [
+  "/api/auth/login",
+  "/api/auth/register",
+  "/api/auth/refresh",
+  "/api/auth/logout",
+];
+
+// Exchange the stored refresh token for a fresh session. Returns true on success.
+async function refreshSession(): Promise<boolean> {
+  const refreshToken = getRefresh();
+  if (!refreshToken) return false;
+  try {
+    const res = await fetch(`${BASE}/api/auth/refresh`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ refreshToken }),
+    });
+    if (!res.ok) return false;
+    const data = await res.json();
+    if (data?.accessToken) {
+      setSession(data.accessToken, data.refreshToken);
+      return true;
+    }
+    return false;
+  } catch {
+    return false;
+  }
+}
+
 async function api<T = unknown>(
   path: string,
   opts: { method?: string; body?: unknown } = {},
+  retried = false,
 ): Promise<T> {
   const headers: Record<string, string> = { "Content-Type": "application/json" };
   const token = getToken();
@@ -76,9 +108,19 @@ async function api<T = unknown>(
     body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
   });
 
+  // Access token likely expired: rotate via the refresh token and retry once.
+  if (res.status === 401 && !retried && getRefresh() && !NO_REFRESH.some((p) => path.startsWith(p))) {
+    if (await refreshSession()) return api<T>(path, opts, true);
+  }
+
   const data = await res.json().catch(() => null);
   if (!res.ok) {
-    throw new Error((data && data.error) || `Request failed (${res.status})`);
+    // Prefer the per-field validation messages when the backend returns them.
+    const details = data?.details as { message?: string }[] | undefined;
+    const fieldMsg = Array.isArray(details)
+      ? details.map((d) => d?.message).filter(Boolean).join(". ")
+      : "";
+    throw new Error(fieldMsg || data?.error || `Request failed (${res.status})`);
   }
   return data as T;
 }

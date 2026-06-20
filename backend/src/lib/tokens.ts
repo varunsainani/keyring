@@ -44,12 +44,13 @@ export function generatePat() {
 function base62(buf: Buffer): string {
   const alphabet = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
   let num = BigInt("0x" + buf.toString("hex"));
-  if (num === 0n) return "0";
   const base = 62n;
   let out = "";
   while (num > 0n) {
     out = alphabet[Number(num % base)] + out;
     num /= base;
   }
-  return out;
+  // Fixed width (43 base62 chars hold 32 bytes) so every minted token has the
+  // same shape regardless of leading zero bytes.
+  return out.padStart(43, alphabet[0]);
 }
