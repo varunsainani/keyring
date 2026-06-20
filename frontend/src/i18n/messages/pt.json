@@ -1,0 +1,172 @@
+{
+  "meta": {
+    "title": "Keyring — gerenciamento de tokens de API",
+    "description": "Crie tokens de acesso pessoal com escopos, teste-os em uma API ao vivo e audite cada chamada. Limite de taxa integrado e trilha de auditoria completa."
+  },
+  "common": {
+    "loading": "Carregando…",
+    "themeToggle": "Alternar tema"
+  },
+  "language": {
+    "label": "Mudar idioma"
+  },
+  "nav": {
+    "tokens": "Tokens",
+    "playground": "Playground",
+    "activity": "Atividade",
+    "docs": "Docs da API",
+    "footer": "Keyring: tokens de acesso pessoal com escopos, registros de auditoria e limite de taxa."
+  },
+  "topbar": {
+    "menu": "Abrir menu",
+    "account": "Conta",
+    "logout": "Sair"
+  },
+  "auth": {
+    "aside": {
+      "headline": "Autenticação de tokens de API de nível profissional, simplificada.",
+      "scopedTitle": "Tokens com escopos",
+      "scopedDesc": "Crie tokens de acesso pessoal com escopos detalhados. Exibidos uma vez e armazenados com hash.",
+      "auditTitle": "Trilha de auditoria completa",
+      "auditDesc": "Cada token criado, revogado e usado é registrado e pode ser consultado.",
+      "rateTitle": "Limite de taxa por token",
+      "rateDesc": "Cada token tem seu próprio limite de taxa, com respostas 429 claras.",
+      "copyright": "© {year} Keyring"
+    },
+    "login": {
+      "heading": "Bem-vindo de volta",
+      "subtitle": "Entre para gerenciar seus tokens de API.",
+      "demoCta": "Explorar a demo ao vivo",
+      "demoLoading": "Abrindo a demo…",
+      "divider": "Ou",
+      "email": "E-mail",
+      "password": "Senha",
+      "submit": "Entrar",
+      "submitLoading": "Entrando…",
+      "errorFallback": "Não foi possível entrar. Verifique seus dados e tente novamente.",
+      "signupPrompt": "Não tem uma conta?",
+      "signupLink": "Criar uma"
+    },
+    "register": {
+      "heading": "Crie sua conta",
+      "subtitle": "Comece a emitir tokens de API com escopos em minutos.",
+      "name": "Nome",
+      "email": "E-mail",
+      "password": "Senha",
+      "passwordPlaceholder": "Pelo menos 8 caracteres",
+      "submit": "Criar conta",
+      "submitLoading": "Criando conta…",
+      "errorFallback": "Não foi possível criar sua conta. Tente novamente.",
+      "signinPrompt": "Já tem uma conta?",
+      "signinLink": "Entrar"
+    }
+  },
+  "tokens": {
+    "title": "Tokens de API",
+    "subtitle": "Tokens de acesso pessoal autenticam as requisições à API do Keyring.",
+    "newToken": "Novo token",
+    "loading": "Carregando tokens…",
+    "loadError": "Não foi possível carregar seus tokens.",
+    "revoke": "Revogar",
+    "revoking": "Revogando…",
+    "revokeConfirm": "Revogar o token \"{name}\"? Qualquer aplicação que o use perderá o acesso imediatamente. Esta ação não pode ser desfeita.",
+    "revokeError": "Não foi possível revogar o token.",
+    "lastUsed": "Último uso",
+    "expires": "Expira",
+    "created": "Criado",
+    "never": "Nunca",
+    "status": {
+      "active": "Ativo",
+      "revoked": "Revogado",
+      "expired": "Expirado"
+    },
+    "empty": {
+      "title": "Nenhum token ainda",
+      "subtitle": "Crie seu primeiro token de acesso pessoal para começar a chamar a API."
+    },
+    "expiry": {
+      "never": "Nunca",
+      "days": "{count, plural, one {# dia} other {# dias}}"
+    },
+    "scopes": {
+      "readProfile": {
+        "label": "Ler perfil",
+        "desc": "Ler o perfil do proprietário do token."
+      },
+      "readData": {
+        "label": "Ler dados",
+        "desc": "Ler recursos da API."
+      },
+      "writeData": {
+        "label": "Gravar dados",
+        "desc": "Criar e excluir recursos."
+      }
+    },
+    "create": {
+      "title": "Criar um token",
+      "close": "Fechar",
+      "cancel": "Cancelar",
+      "nameLabel": "Nome do token",
+      "namePlaceholder": "ex.: Servidor de produção",
+      "nameRequired": "Informe um nome para este token.",
+      "scopesLabel": "Escopos",
+      "scopesRequired": "Selecione pelo menos um escopo.",
+      "expiryLabel": "Validade",
+      "submit": "Criar token",
+      "submitLoading": "Criando…",
+      "errorFallback": "Não foi possível criar o token. Tente novamente."
+    },
+    "reveal": {
+      "title": "Token criado",
+      "warning": "Copie agora — você não poderá vê-lo novamente.",
+      "copy": "Copiar token",
+      "usePlayground": "Usar no Playground",
+      "done": "Concluído"
+    }
+  },
+  "playground": {
+    "title": "Playground da API",
+    "subtitle": "Envie requisições reais à API do Keyring com um dos seus tokens. Escopos faltantes retornam 403; requisições em excesso retornam 429.",
+    "tokenLabel": "Token de acesso pessoal",
+    "tokenHint": "Cole um token ou crie um na página de Tokens.",
+    "tokenRequired": "Informe um token para enviar uma requisição.",
+    "endpointLabel": "Endpoint",
+    "bodyLabel": "Corpo da requisição (JSON)",
+    "invalidJson": "O corpo da requisição não é um JSON válido.",
+    "idLabel": "ID do recurso",
+    "idPlaceholder": "res_123",
+    "idRequired": "Informe um ID de recurso.",
+    "send": "Enviar requisição",
+    "sending": "Enviando…",
+    "requestError": "Não foi possível enviar a requisição.",
+    "responseLabel": "Resposta",
+    "responseEmpty": "Envie uma requisição para ver a resposta aqui.",
+    "statusHint": {
+      "success": "OK",
+      "warning": "Bloqueado",
+      "danger": "Erro"
+    },
+    "rate": {
+      "limit": "Limite",
+      "remaining": "Restante",
+      "reset": "Reinício"
+    }
+  },
+  "activity": {
+    "title": "Atividade",
+    "subtitle": "Um registro dos eventos de tokens e da conta no seu espaço de trabalho.",
+    "loading": "Carregando atividade…",
+    "loadError": "Não foi possível carregar a atividade.",
+    "empty": {
+      "title": "Nenhuma atividade ainda",
+      "subtitle": "Os eventos aparecem aqui conforme você cria, usa e revoga tokens."
+    },
+    "actions": {
+      "tokenCreated": "Token criado {name}",
+      "tokenRevoked": "Token revogado {name}",
+      "tokenUsed": "Um token foi usado",
+      "login": "Login efetuado",
+      "register": "Conta criada"
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "meta": {
+    "title": "Keyring — gestión de tokens de API",
+    "description": "Crea tokens de acceso personal con permisos, pruébalos contra una API en vivo y audita cada llamada. Limitación de tasa integrada y registro de auditoría completo."
+  },
+  "common": {
+    "loading": "Cargando…",
+    "themeToggle": "Cambiar tema"
+  },
+  "language": {
+    "label": "Cambiar idioma"
+  },
+  "nav": {
+    "tokens": "Tokens",
+    "playground": "Área de pruebas",
+    "activity": "Actividad",
+    "docs": "Docs de la API",
+    "footer": "Keyring: tokens de acceso personal con permisos, registros de auditoría y limitación de tasa."
+  },
+  "topbar": {
+    "menu": "Abrir menú",
+    "account": "Cuenta",
+    "logout": "Cerrar sesión"
+  },
+  "auth": {
+    "aside": {
+      "headline": "Autenticación de tokens de API de nivel profesional, simplificada.",
+      "scopedTitle": "Tokens con permisos",
+      "scopedDesc": "Crea tokens de acceso personal con permisos detallados. Se muestran una vez y se guardan cifrados.",
+      "auditTitle": "Registro de auditoría completo",
+      "auditDesc": "Cada token creado, revocado y usado queda registrado y se puede consultar.",
+      "rateTitle": "Limitación de tasa por token",
+      "rateDesc": "Cada token tiene su propio límite de tasa, con respuestas 429 claras.",
+      "copyright": "© {year} Keyring"
+    },
+    "login": {
+      "heading": "Bienvenido de nuevo",
+      "subtitle": "Inicia sesión para gestionar tus tokens de API.",
+      "demoCta": "Explorar la demo en vivo",
+      "demoLoading": "Abriendo la demo…",
+      "divider": "O",
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "submit": "Iniciar sesión",
+      "submitLoading": "Iniciando sesión…",
+      "errorFallback": "No se pudo iniciar sesión. Revisa tus datos e inténtalo de nuevo.",
+      "signupPrompt": "¿No tienes una cuenta?",
+      "signupLink": "Crear una"
+    },
+    "register": {
+      "heading": "Crea tu cuenta",
+      "subtitle": "Empieza a emitir tokens de API con permisos en minutos.",
+      "name": "Nombre",
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "passwordPlaceholder": "Al menos 8 caracteres",
+      "submit": "Crear cuenta",
+      "submitLoading": "Creando cuenta…",
+      "errorFallback": "No se pudo crear tu cuenta. Inténtalo de nuevo.",
+      "signinPrompt": "¿Ya tienes una cuenta?",
+      "signinLink": "Iniciar sesión"
+    }
+  },
+  "tokens": {
+    "title": "Tokens de API",
+    "subtitle": "Los tokens de acceso personal autentican las solicitudes a la API de Keyring.",
+    "newToken": "Nuevo token",
+    "loading": "Cargando tokens…",
+    "loadError": "No se pudieron cargar tus tokens.",
+    "revoke": "Revocar",
+    "revoking": "Revocando…",
+    "revokeConfirm": "¿Revocar el token «{name}»? Cualquier aplicación que lo use perderá el acceso de inmediato. Esta acción no se puede deshacer.",
+    "revokeError": "No se pudo revocar el token.",
+    "lastUsed": "Último uso",
+    "expires": "Expira",
+    "created": "Creado",
+    "never": "Nunca",
+    "status": {
+      "active": "Activo",
+      "revoked": "Revocado",
+      "expired": "Expirado"
+    },
+    "empty": {
+      "title": "Aún no hay tokens",
+      "subtitle": "Crea tu primer token de acceso personal para empezar a llamar a la API."
+    },
+    "expiry": {
+      "never": "Nunca",
+      "days": "{count, plural, one {# día} other {# días}}"
+    },
+    "scopes": {
+      "readProfile": {
+        "label": "Leer perfil",
+        "desc": "Leer el perfil del propietario del token."
+      },
+      "readData": {
+        "label": "Leer datos",
+        "desc": "Leer recursos de la API."
+      },
+      "writeData": {
+        "label": "Escribir datos",
+        "desc": "Crear y eliminar recursos."
+      }
+    },
+    "create": {
+      "title": "Crear un token",
+      "close": "Cerrar",
+      "cancel": "Cancelar",
+      "nameLabel": "Nombre del token",
+      "namePlaceholder": "p. ej. Servidor de producción",
+      "nameRequired": "Introduce un nombre para este token.",
+      "scopesLabel": "Permisos",
+      "scopesRequired": "Selecciona al menos un permiso.",
+      "expiryLabel": "Caducidad",
+      "submit": "Crear token",
+      "submitLoading": "Creando…",
+      "errorFallback": "No se pudo crear el token. Inténtalo de nuevo."
+    },
+    "reveal": {
+      "title": "Token creado",
+      "warning": "Cópialo ahora: no podrás volver a verlo.",
+      "copy": "Copiar token",
+      "usePlayground": "Usar en el área de pruebas",
+      "done": "Listo"
+    }
+  },
+  "playground": {
+    "title": "Área de pruebas de la API",
+    "subtitle": "Envía solicitudes reales a la API de Keyring con uno de tus tokens. Los permisos faltantes devuelven 403; demasiadas solicitudes devuelven 429.",
+    "tokenLabel": "Token de acceso personal",
+    "tokenHint": "Pega un token o crea uno desde la página de Tokens.",
+    "tokenRequired": "Introduce un token para enviar una solicitud.",
+    "endpointLabel": "Endpoint",
+    "bodyLabel": "Cuerpo de la solicitud (JSON)",
+    "invalidJson": "El cuerpo de la solicitud no es JSON válido.",
+    "idLabel": "ID del recurso",
+    "idPlaceholder": "res_123",
+    "idRequired": "Introduce un ID de recurso.",
+    "send": "Enviar solicitud",
+    "sending": "Enviando…",
+    "requestError": "No se pudo enviar la solicitud.",
+    "responseLabel": "Respuesta",
+    "responseEmpty": "Envía una solicitud para ver la respuesta aquí.",
+    "statusHint": {
+      "success": "OK",
+      "warning": "Bloqueado",
+      "danger": "Error"
+    },
+    "rate": {
+      "limit": "Límite",
+      "remaining": "Restante",
+      "reset": "Reinicio"
+    }
+  },
+  "activity": {
+    "title": "Actividad",
+    "subtitle": "Un registro de los eventos de tokens y de la cuenta en tu espacio de trabajo.",
+    "loading": "Cargando actividad…",
+    "loadError": "No se pudo cargar la actividad.",
+    "empty": {
+      "title": "Aún no hay actividad",
+      "subtitle": "Los eventos aparecen aquí a medida que creas, usas y revocas tokens."
+    },
+    "actions": {
+      "tokenCreated": "Token creado {name}",
+      "tokenRevoked": "Token revocado {name}",
+      "tokenUsed": "Se usó un token",
+      "login": "Inicio de sesión",
+      "register": "Cuenta creada"
+    }
+  }
+}

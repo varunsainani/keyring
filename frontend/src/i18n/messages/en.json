@@ -1,0 +1,172 @@
+{
+  "meta": {
+    "title": "Keyring — API token management",
+    "description": "Mint scoped Personal Access Tokens, try them against a live API, and audit every call. Built-in rate limiting and a full audit trail."
+  },
+  "common": {
+    "loading": "Loading…",
+    "themeToggle": "Toggle theme"
+  },
+  "language": {
+    "label": "Change language"
+  },
+  "nav": {
+    "tokens": "Tokens",
+    "playground": "Playground",
+    "activity": "Activity",
+    "docs": "API Docs",
+    "footer": "Keyring — scoped Personal Access Tokens with audit logs and rate limiting."
+  },
+  "topbar": {
+    "menu": "Open menu",
+    "account": "Account",
+    "logout": "Sign out"
+  },
+  "auth": {
+    "aside": {
+      "headline": "Production-grade API token authentication, made simple.",
+      "scopedTitle": "Scoped tokens",
+      "scopedDesc": "Mint Personal Access Tokens with fine-grained scopes. Reveal once, store hashed.",
+      "auditTitle": "Full audit trail",
+      "auditDesc": "Every token created, revoked, and used is logged and searchable.",
+      "rateTitle": "Per-token rate limiting",
+      "rateDesc": "Each token is rate limited independently, with clear 429 responses.",
+      "copyright": "© {year} Keyring"
+    },
+    "login": {
+      "heading": "Welcome back",
+      "subtitle": "Sign in to manage your API tokens.",
+      "demoCta": "Explore the live demo",
+      "demoLoading": "Opening demo…",
+      "divider": "Or",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "submitLoading": "Signing in…",
+      "errorFallback": "Could not sign in. Check your details and try again.",
+      "signupPrompt": "Don't have an account?",
+      "signupLink": "Create one"
+    },
+    "register": {
+      "heading": "Create your account",
+      "subtitle": "Start issuing scoped API tokens in minutes.",
+      "name": "Name",
+      "email": "Email",
+      "password": "Password",
+      "passwordPlaceholder": "At least 8 characters",
+      "submit": "Create account",
+      "submitLoading": "Creating account…",
+      "errorFallback": "Could not create your account. Please try again.",
+      "signinPrompt": "Already have an account?",
+      "signinLink": "Sign in"
+    }
+  },
+  "tokens": {
+    "title": "API Tokens",
+    "subtitle": "Personal Access Tokens authenticate requests to the Keyring API.",
+    "newToken": "New token",
+    "loading": "Loading tokens…",
+    "loadError": "Could not load your tokens.",
+    "revoke": "Revoke",
+    "revoking": "Revoking…",
+    "revokeConfirm": "Revoke the token \"{name}\"? Any application using it will immediately lose access. This cannot be undone.",
+    "revokeError": "Could not revoke the token.",
+    "lastUsed": "Last used",
+    "expires": "Expires",
+    "created": "Created",
+    "never": "Never",
+    "status": {
+      "active": "Active",
+      "revoked": "Revoked",
+      "expired": "Expired"
+    },
+    "empty": {
+      "title": "No tokens yet",
+      "subtitle": "Create your first Personal Access Token to start calling the API."
+    },
+    "expiry": {
+      "never": "Never",
+      "days": "{count, plural, one {# day} other {# days}}"
+    },
+    "scopes": {
+      "readProfile": {
+        "label": "Read profile",
+        "desc": "Read the token owner's profile."
+      },
+      "readData": {
+        "label": "Read data",
+        "desc": "Read resources from the API."
+      },
+      "writeData": {
+        "label": "Write data",
+        "desc": "Create and delete resources."
+      }
+    },
+    "create": {
+      "title": "Create a token",
+      "close": "Close",
+      "cancel": "Cancel",
+      "nameLabel": "Token name",
+      "namePlaceholder": "e.g. Production server",
+      "nameRequired": "Please enter a name for this token.",
+      "scopesLabel": "Scopes",
+      "scopesRequired": "Select at least one scope.",
+      "expiryLabel": "Expiration",
+      "submit": "Create token",
+      "submitLoading": "Creating…",
+      "errorFallback": "Could not create the token. Please try again."
+    },
+    "reveal": {
+      "title": "Token created",
+      "warning": "Copy it now — you won't be able to see it again.",
+      "copy": "Copy token",
+      "usePlayground": "Use in Playground",
+      "done": "Done"
+    }
+  },
+  "playground": {
+    "title": "API Playground",
+    "subtitle": "Send real requests to the Keyring API with one of your tokens. Missing scopes return 403; too many requests return 429.",
+    "tokenLabel": "Personal Access Token",
+    "tokenHint": "Paste a token, or create one from the Tokens page.",
+    "tokenRequired": "Enter a token to send a request.",
+    "endpointLabel": "Endpoint",
+    "bodyLabel": "Request body (JSON)",
+    "invalidJson": "The request body is not valid JSON.",
+    "idLabel": "Resource ID",
+    "idPlaceholder": "res_123",
+    "idRequired": "Enter a resource ID.",
+    "send": "Send request",
+    "sending": "Sending…",
+    "requestError": "The request could not be sent.",
+    "responseLabel": "Response",
+    "responseEmpty": "Send a request to see the response here.",
+    "statusHint": {
+      "success": "OK",
+      "warning": "Blocked",
+      "danger": "Error"
+    },
+    "rate": {
+      "limit": "Limit",
+      "remaining": "Remaining",
+      "reset": "Reset"
+    }
+  },
+  "activity": {
+    "title": "Activity",
+    "subtitle": "A log of token and account events on your workspace.",
+    "loading": "Loading activity…",
+    "loadError": "Could not load activity.",
+    "empty": {
+      "title": "No activity yet",
+      "subtitle": "Events appear here as you create, use, and revoke tokens."
+    },
+    "actions": {
+      "tokenCreated": "Created token {name}",
+      "tokenRevoked": "Revoked token {name}",
+      "tokenUsed": "Used a token",
+      "login": "Signed in",
+      "register": "Created account"
+    }
+  }
+}

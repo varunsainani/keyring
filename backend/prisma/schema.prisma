@@ -1,0 +1,95 @@
+// Keyring data model. A user signs in to the dashboard (session JWT) and mints
+// Personal Access Tokens (PATs) that developers use as Bearer tokens against the
+// public API. Raw tokens are never stored; only their SHA-256 hash plus a prefix
+// and last 4 chars for display.
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String                @id @default(cuid())
+  email         String                @unique
+  name          String
+  passwordHash  String
+  createdAt     DateTime              @default(now())
+  tokens        PersonalAccessToken[]
+  refreshTokens RefreshToken[]
+  auditLogs     AuditLog[]
+  resources     Resource[]
+}
+
+model PersonalAccessToken {
+  id           String        @id @default(cuid())
+  userId       String
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name         String
+  tokenHash    String        @unique // SHA-256 of the raw token
+  prefix       String // e.g. "kr_live"
+  last4        String // last 4 chars of the raw token, for display
+  scopes       String[] // e.g. ["read:profile", "read:data"]
+  expiresAt    DateTime?
+  lastUsedAt   DateTime?
+  revokedAt    DateTime?
+  createdAt    DateTime      @default(now())
+  rateCounters RateCounter[]
+
+  @@index([userId])
+}
+
+model RefreshToken {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String   @unique
+  expiresAt DateTime
+  revoked   Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+// Fixed-window per-token rate limiting. One row per (token, window); the unique
+// constraint lets us upsert-and-increment atomically on stateless serverless.
+model RateCounter {
+  id          String              @id @default(cuid())
+  tokenId     String
+  token       PersonalAccessToken @relation(fields: [tokenId], references: [id], onDelete: Cascade)
+  windowStart DateTime
+  count       Int                 @default(0)
+
+  @@unique([tokenId, windowStart])
+  @@index([tokenId])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action    String // token.created | token.revoked | token.used | auth.login | auth.register
+  tokenName String?
+  ip        String?
+  metadata  Json?
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
+
+// Sample resource the demo /api/v1/data endpoints read and write, so a token
+// visibly does something.
+model Resource {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name      String
+  value     String
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
